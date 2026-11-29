@@ -51,7 +51,7 @@ public class ServerForm : Form
         var portLabel = new Label { Text = "Port:", AutoSize = true, Margin = new Padding(0, 7, 4, 0) };
         _portInput.Minimum = 1024;
         _portInput.Maximum = 65535;
-        _portInput.Value = 5000;
+        _portInput.Value = ChatMessage.DefaultPort;
         _portInput.Width = 80;
         _portInput.Margin = new Padding(0, 4, 12, 0);
         _startButton.Text = "Sunucuyu Başlat";

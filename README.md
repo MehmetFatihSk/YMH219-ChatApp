@@ -50,12 +50,19 @@ Her mesaj JSON'a çevrilir ve tek satır olarak gönderilir. Örnek:
 | `UserList` | Çevrimiçi kullanıcı listesi |
 | `Error` | Hata bildirimi (ör. kullanıcı adı kullanımda) |
 
+## Nesne Tabanlı Tasarım
+
+- **Ortak kütüphane:** Mesaj modeli (`ChatMessage`) ve ağ iletişimi (`MessageChannel`) `ChatApp.Shared` projesinde bulunur; sunucu ve istemci aynı sınıfları kullanır.
+- **Kapsülleme:** `MessageChannel`, `TcpClient` ve akış nesnelerini dışarıya açmadan yalnızca `SendAsync` ve `ReceiveAsync` metotlarını sunar.
+- **İş mantığı ve arayüzün ayrılması:** Ağ işlemleri `ChatServer` ve `ChatClient` sınıflarında yapılır; formlar yalnızca bu sınıfların olaylarını dinler.
+- **Olaylar (event):** `ChatServer` ve `ChatClient`, gelen mesaj, kullanıcı listesi ve bağlantı durumunu olaylarla arayüze bildirir.
+
 ## Kurulum ve Çalıştırma
 
 1. .NET 8 SDK veya Visual Studio 2022 (".NET masaüstü geliştirme" iş yükü) kurulu olmalıdır.
 2. Depo klonlanır:
    ```
-   git clone https://github.com/<kullanici-adi>/YMH219-ChatApp.git
+   git clone https://github.com/MehmetFatihSk/YMH219-ChatApp.git
    ```
 3. Visual Studio ile `YMH219-ChatApp.sln` açılır. Çözüm özelliklerinden **Birden çok başlangıç projesi** seçilerek `ChatApp.Server` ve `ChatApp.Client` birlikte başlatılabilir.
 4. Komut satırından çalıştırmak için (ayrı terminallerde):

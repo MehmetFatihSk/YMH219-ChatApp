@@ -57,7 +57,7 @@ public class ClientForm : Form
         _hostBox.Width = 110;
         _portInput.Minimum = 1;
         _portInput.Maximum = 65535;
-        _portInput.Value = 5000;
+        _portInput.Value = ChatMessage.DefaultPort;
         _portInput.Width = 70;
         _userNameBox.Width = 120;
         _userNameBox.MaxLength = 20;

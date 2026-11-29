@@ -23,6 +23,11 @@ public enum MessageType
 /// </summary>
 public class ChatMessage
 {
+    /// <summary>
+    /// Sunucu ve istemcide varsayilan olarak kullanilan port numarasi tanimlandi.
+    /// </summary>
+    public const int DefaultPort = 5000;
+
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
         Converters = { new JsonStringEnumConverter() },
